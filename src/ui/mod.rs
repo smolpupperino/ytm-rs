@@ -30,6 +30,7 @@ mod offline_playlists;
 mod pace;
 mod pages;
 mod palette;
+mod phone_cast;
 mod playback;
 mod queue;
 mod ratings;
@@ -461,6 +462,7 @@ pub struct App {
     /// Local WebSocket for a Stream Deck plugin. Off until Connections enables it.
     remote: crate::remote::Remote,
     remote_enabled: bool,
+    phone_queue_load: Option<phone_cast::PendingQueue>,
     /// The Last.fm account scrobbles go to; a sign-in in progress and its outcome.
     lastfm_user: Option<String>,
     lastfm_busy: Arc<AtomicBool>,
@@ -1076,6 +1078,7 @@ impl App {
             artist_pics: HashMap::new(),
             remote: crate::remote::Remote::new(),
             remote_enabled,
+            phone_queue_load: None,
             lastfm_user: crate::lastfm::user(),
             lastfm_busy: Default::default(),
             lastfm_result: Default::default(),
